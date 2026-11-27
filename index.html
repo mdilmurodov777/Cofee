@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COFFEE SHOP — Premium Qahva Internet-Do'koni</title>
+  <!-- Google Fonts: Playfair Display (Sarlavhalar) & Plus Jakarta Sans (Matnlar) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Remix Icon (Zamonaviy ikonalar) -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  <!-- Asosiy va Responsive CSS -->
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./responsive.css" />
+</head>
+<body>
+
+  <!-- ==================== 1. INTRO ANIMATSIYA ==================== -->
+  <div id="intro-loader" class="intro-loader" aria-hidden="true">
+    <div class="beans-rain" id="beans-rain"></div>
+    <div class="intro-content">
+      <div class="intro-logo-wrap">
+        <i class="ri-cup-fill intro-cup-icon"></i>
+        <div class="steam-lines">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+      <h1 class="intro-brand">COFFEE <span>SHOP</span></h1>
+      <p class="intro-tagline">Har bir qultumda haqiqiy san'at</p>
+      <div class="intro-progress-bar">
+        <div class="intro-progress-fill" id="intro-progress-fill"></div>
+      </div>
+      <span class="intro-percent" id="intro-percent">0%</span>
+    </div>
+  </div>
+
+  <!-- ==================== 2. NAVBAR ==================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">
+        <i class="ri-cup-fill"></i>
+        <span>COFFEE <strong>SHOP</strong></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#categories" class="nav-link">Menu</a>
+        <a href="#about" class="nav-link">About Us</a>
+        <a href="#products" class="nav-link">Products</a>
+        <a href="#offers" class="nav-link">Maxsus Takliflar</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Qidiruv tugmasi -->
+        <button class="icon-btn" id="nav-search-btn" title="Qidiruv" aria-label="Qidiruv">
+          <i class="ri-search-2-line"></i>
+        </button>
+
+        <!-- Sevimlilar (Wishlist) tugmasi -->
+        <button class="icon-btn" id="nav-wishlist-btn" title="Sevimlilar" aria-label="Sevimlilar">
+          <i class="ri-heart-3-line"></i>
+          <span class="badge" id="wishlist-count">0</span>
+        </button>
+
+        <!-- Savatcha (Cart) tugmasi -->
+        <button class="icon-btn" id="nav-cart-btn" title="Savatcha" aria-label="Savatcha">
+          <i class="ri-shopping-bag-3-line"></i>
+          <span class="badge" id="cart-count">0</span>
+        </button>
+
+        <!-- Foydalanuvchi profili tugmasi -->
+        <button class="icon-btn profile-trigger" id="nav-profile-btn" title="Profil" aria-label="Profil">
+          <i class="ri-user-3-line"></i>
+          <span class="nav-user-name" id="nav-user-label">Kirish</span>
+        </button>
+
+        <!-- Dark / Light Mode tugmasi -->
+        <button class="icon-btn theme-toggle" id="theme-toggle-btn" title="Kun/Tun rejimi" aria-label="Mavzuni o'zgartirish">
+          <i class="ri-moon-line" id="theme-icon"></i>
+        </button>
+
+        <!-- Mobil Hamburger tugmasi -->
+        <button class="icon-btn hamburger-btn" id="hamburger-btn" aria-label="Menyu">
+          <i class="ri-menu-3-line"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tezkor Qidiruv Paneli (Navbar ostida ochiladi) -->
+    <div class="nav-search-bar" id="nav-search-bar">
+      <div class="container search-bar-inner">
+        <i class="ri-search-line"></i>
+        <input type="text" id="global-search-input" placeholder="Qahva nomi yoki kategoriya bo'yicha qidiring (masalan: Espresso, Latte, Raf)..." />
+        <button id="clear-global-search" class="clear-search-btn" title="Tozalash"><i class="ri-close-circle-fill"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 3. HERO SECTION ==================== -->
+    <section id="home" class="hero-section">
+      <div class="hero-bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-text reveal-left">
+          <span class="hero-badge"><i class="ri-sparkling-2-fill"></i> 100% Tabiiy Arabica Donalari</span>
+          <h1 class="hero-title">Tongingizni <span class="gold-text">Mukammal Qahva</span> Bilan Boshlang</h1>
+          <p class="hero-desc">
+            Dunyoning eng sara qahva plantatsiyalaridan keltirilgan, maxsus texnologiya asosida qovurilgan va mahoratli baristalarimiz mehr bilan tayyorlagan premium ichimliklardan bahramand bo'ling.
+          </p>
+          <div class="hero-cta-group">
+            <button class="btn btn-primary" id="hero-buy-now-btn">
+              <span>Buy Now</span>
+              <i class="ri-arrow-right-up-line"></i>
+            </button>
+            <a href="#products" class="btn btn-glass">
+              <span>Explore Menu</span>
+              <i class="ri-cup-line"></i>
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <h3>16+</h3>
+              <p>Qahva Turlari</p>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <h3>24+</h3>
+              <p>Premium Retseptlar</p>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <h3>4.9 <i class="ri-star-fill gold-text"></i></h3>
+              <p>Mijozlar Bahosi</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-right">
+          <div class="hero-image-card glass-card">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85" alt="Premium Latte Art Coffee" class="hero-main-img floating-anim" />
+            <div class="floating-badge badge-top glass-card">
+              <i class="ri-fire-fill"></i>
+              <div>
+                <strong>Yangi Qovurilgan</strong>
+                <span>Har kuni tongda</span>
+              </div>
+            </div>
+            <div class="floating-badge badge-bottom glass-card">
+              <i class="ri-truck-line"></i>
+              <div>
+                <strong>Tezkor Yetkazish</strong>
+                <span>30 daqiqa ichida</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. FEATURED CAROUSEL / SLIDER ==================== -->
+    <section class="carousel-section">
+      <div class="container">
+        <div class="carousel-wrapper glass-card" id="hero-carousel">
+          <div class="carousel-track" id="carousel-track">
+            <!-- Slaydlar JS orqali dinamik yuklanadi -->
+          </div>
+          <button class="carousel-btn prev" id="carousel-prev" aria-label="Oldingi slayd"><i class="ri-arrow-left-s-line"></i></button>
+          <button class="carousel-btn next" id="carousel-next" aria-label="Keyingi slayd"><i class="ri-arrow-right-s-line"></i></button>
+          <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. COFFEE CATEGORIES (16 KATEGORIYA) ==================== -->
+    <section id="categories" class="categories-section section-padding">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-subtitle">Barcha Ta'mlar Jamlanmasi</span>
+          <h2 class="section-title">Qahva Kategoriyalari (16 Tur)</h2>
+          <p class="section-desc">O'zingizga yoqqan kategoriyani tanlang va menyudagi barcha mos ichimliklarni bir zumda ko'ring.</p>
+        </div>
+
+        <div class="categories-grid" id="categories-grid">
+          <!-- 16 ta kategoriya kartasi JS orqali yaratiladi -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PRODUCT SECTION & REAL-TIME SEARCH ==================== -->
+    <section id="products" class="products-section section-padding">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-subtitle">Premium Menyu</span>
+          <h2 class="section-title">Bizning Sara Mahsulotlarimiz</h2>
+          <p class="section-desc">Har bir mahsulot eng yuqori sifat standartlari asosida tayyorlanadi.</p>
+        </div>
+
+        <!-- Filter, Qidiruv va Saralash Paneli -->
+        <div class="catalog-controls glass-card reveal-up">
+          <div class="search-box-main">
+            <i class="ri-search-2-line"></i>
+            <input type="text" id="catalog-search-input" placeholder="Mahsulot nomi yoki kategoriya bo'yicha qidiring..." />
+            <button id="clear-catalog-search" class="clear-btn hidden" title="Qidiruvni tozalash">
+              <i class="ri-close-line"></i> Tozalash
+            </button>
+          </div>
+
+          <div class="filter-sort-group">
+            <div class="select-wrap">
+              <label for="category-select"><i class="ri-filter-3-line"></i></label>
+              <select id="category-select">
+                <option value="All">Barcha Kategoriyalar (16)</option>
+                <!-- Kategoriyalar JS orqali qo'shiladi -->
+              </select>
+            </div>
+
+            <div class="select-wrap">
+              <label for="sort-select"><i class="ri-sort-desc"></i></label>
+              <select id="sort-select">
+                <option value="default">Saralash: Tavsiya etilgan</option>
+                <option value="price-asc">Narx: Arzondan qimmatga</option>
+                <option value="price-desc">Narx: Qimmatdan arzonga</option>
+                <option value="rating-desc">Reyting: Eng yuqori</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kategoriya tezkor chip tugmalari -->
+        <div class="category-pills" id="category-pills"></div>
+
+        <!-- Mahsulotlar Gridi -->
+        <div class="products-grid" id="products-grid">
+          <!-- 24 ta mahsulot kartasi JS orqali yuklanadi -->
+        </div>
+
+        <!-- Natija topilmaganda -->
+        <div class="no-results hidden" id="no-results">
+          <i class="ri-cup-line"></i>
+          <h3>Mahsulot topilmadi</h3>
+          <p>Boshqa kalit so'z bilan qidirib ko'ring yoki filtrlarni tozalang.</p>
+          <button class="btn btn-primary" id="reset-filters-btn">Barcha mahsulotlarni ko'rsatish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. SPECIAL OFFERS & PROMO CODES ==================== -->
+    <section id="offers" class="offers-section section-padding">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-subtitle">Foydali Takliflar</span>
+          <h2 class="section-title">Maxsus Chegirmalar va Kun Mahsuloti</h2>
+        </div>
+
+        <div class="offers-grid">
+          <!-- Kun Mahsuloti -->
+          <div class="offer-card deal-of-day glass-card reveal-left">
+            <span class="offer-tag">KUN MAHSULOTI • -25%</span>
+            <div class="offer-content">
+              <h3>Oltin Caramel Macchiato + Kruassan</h3>
+              <p>Yangi pishirilgan fransuz kruassani va maxsus karamelli makkiato uyg'unligi.</p>
+              <div class="offer-price">
+                <span class="old-price">68 000 so'm</span>
+                <span class="new-price">51 000 so'm</span>
+              </div>
+              <button class="btn btn-primary" id="add-deal-btn">
+                <i class="ri-shopping-bag-3-line"></i> Taklifni Savatchaga Qo'shish
+              </button>
+            </div>
+            <img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=600&q=80" alt="Caramel Macchiato Combo" class="offer-img" />
+          </div>
+
+          <!-- Combo va Promo Kod -->
+          <div class="offer-card promo-box glass-card reveal-right">
+            <span class="offer-tag gold">PROMO KODLAR</span>
+            <h3>Buyurtmangiz Uchun Chegirma Oling!</h3>
+            <p>Savatchada yoki quyida promo kodni faollashtiring va barcha xaridlaringizga chegirma oling:</p>
+            <div class="promo-codes-list">
+              <div class="promo-pill" data-code="COFFEE10">
+                <code>COFFEE10</code> — <strong>10% chegirma</strong>
+                <button class="copy-code-btn" data-code="COFFEE10">Nusxalash</button>
+              </div>
+              <div class="promo-pill" data-code="PREMIUM20">
+                <code>PREMIUM20</code> — <strong>20% chegirma</strong>
+                <button class="copy-code-btn" data-code="PREMIUM20">Nusxalash</button>
+              </div>
+            </div>
+            <div class="promo-input-group">
+              <input type="text" id="offer-promo-input" placeholder="Promo kodni kiriting (masalan: COFFEE10)" />
+              <button class="btn btn-primary" id="apply-offer-promo-btn">Qo'llash</button>
+            </div>
+            <p class="promo-status-text" id="offer-promo-status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. ABOUT US ==================== -->
+    <section id="about" class="about-section section-padding">
+      <div class="container about-grid">
+        <div class="about-images reveal-left">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85" alt="Barista Coffee Tayyorlamoqda" class="about-img-main" />
+          <div class="about-experience-card glass-card">
+            <i class="ri-award-fill"></i>
+            <div>
+              <h4>10+ Yillik Tajriba</h4>
+              <p>Specialty Coffee Assotsiatsiyasi a'zosi</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal-right">
+          <span class="section-subtitle">Biz Haqimizda</span>
+          <h2 class="section-title">Har Bir Donada Mehr va Mukammallik</h2>
+          <p class="about-text">
+            <strong>COFFEE SHOP</strong> — bu shunchaki qahvaxona emas, balki haqiqiy qahva san'ati makoni. Biz Efiopiya, Kolumbiya va Braziliyaning eng baland tog'li plantatsiyalaridan terilgan 100% Specialty Arabica donalarini o'zimizning maxsus roaster uskunalarimizda qovuramiz.
+          </p>
+
+          <div class="about-features">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="ri-seedling-line"></i></div>
+              <div>
+                <h4>Saralangan Qahva Donalari</h4>
+                <p>Faqat ekologik toza va qo'lda terilgan oliy navli Arabica donalari.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="ri-fire-line"></i></div>
+              <div>
+                <h4>Professional Qovurish</h4>
+                <p>Har bir navning tabiiy shokolad va mevali notalarini ochuvchi maxsus harorat nazorati.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon"><i class="ri-user-star-line"></i></div>
+              <div>
+                <h4>Mahoratli Baristalar</h4>
+                <p>Xalqaro sertifikatga ega baristalarimiz siz uchun ideal balansdagi qahvani tayyorlaydi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. RECENTLY VIEWED PRODUCTS ==================== -->
+    <section id="recently-viewed-section" class="recent-section section-padding hidden">
+      <div class="container">
+        <div class="section-header-inline">
+          <div>
+            <span class="section-subtitle">Sizning Tarixingiz</span>
+            <h2 class="section-title">Yaqinda Ko'rilgan Mahsulotlar</h2>
+          </div>
+          <button class="btn btn-outline-sm" id="clear-recent-btn">Tarixni tozalash</button>
+        </div>
+        <div class="recent-grid" id="recent-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 10. FOOTER & CONTACT ==================== -->
+  <footer id="contact" class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo footer-logo">
+          <i class="ri-cup-fill"></i>
+          <span>COFFEE <strong>SHOP</strong></span>
+        </a>
+        <p class="footer-desc">
+          Premium qahva madaniyati, yangi qovurilgan donalar va unutilmas ta'mlar olami. Har kuni siz uchun xizmatdamiz.
+        </p>
+        <div class="social-links">
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><i class="ri-telegram-line"></i></a>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="ri-facebook-circle-line"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Tezkor Havolalar</h4>
+        <ul>
+          <li><a href="#home">Bosh Sahifa (Home)</a></li>
+          <li><a href="#categories">Kategoriyalar (Menu)</a></li>
+          <li><a href="#products">Mahsulotlar (Products)</a></li>
+          <li><a href="#offers">Maxsus Takliflar</a></li>
+          <li><a href="#about">Biz Haqimizda (About Us)</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Bog'lanish</h4>
+        <ul>
+          <li>
+            <i class="ri-phone-fill"></i>
+            <div>
+              <a href="tel:+998916100000">+998 91 610 ** **</a><br />
+              <a href="tel:+998901230000">+998 90 123 ** **</a>
+            </div>
+          </li>
+          <li>
+            <i class="ri-mail-send-fill"></i>
+            <a href="mailto:info@coffeeshop.uz">info@coffeeshop.uz</a>
+          </li>
+          <li>
+            <i class="ri-map-pin-2-fill"></i>
+            <span>Toshkent shahri, Amir Temur shoh ko'chasi, 45-uy</span>
+          </li>
+          <li>
+            <i class="ri-time-fill"></i>
+            <span>Har kuni: 07:30 — 23:30</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 COFFEE SHOP. Barcha huquqlar himoyalangan.</p>
+        <p class="demo-disclaimer">Eslatma: Ushbu sayt frontend demonstratsiya loyihasi bo'lib, buyurtma va profil ma'lumotlari brauzerning LocalStorage xotirasida saqlanadi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 11. SHOPPING CART DRAWER ==================== -->
+  <div class="drawer-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Savatcha">
+    <div class="drawer-header">
+      <h3><i class="ri-shopping-bag-3-fill"></i> Savatchangiz</h3>
+      <button class="close-drawer-btn" id="close-cart-btn" aria-label="Yopish"><i class="ri-close-line"></i></button>
+    </div>
+
+    <div class="drawer-body" id="cart-items-container">
+      <!-- Savatcha elementlari yoki Empty Cart dizayni JS orqali chiqadi -->
+    </div>
+
+    <div class="drawer-footer" id="cart-footer">
+      <div class="cart-promo-box">
+        <input type="text" id="cart-promo-input" placeholder="Promo kod (COFFEE10 / PREMIUM20)" />
+        <button id="cart-apply-promo">Qo'llash</button>
+      </div>
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Jami summa:</span>
+          <span id="cart-subtotal">0 so'm</span>
+        </div>
+        <div class="summary-row discount-row hidden" id="cart-discount-row">
+          <span>Chegirma (<span id="applied-promo-label"></span>):</span>
+          <span id="cart-discount">-0 so'm</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>To'lov uchun:</span>
+          <span id="cart-total">0 so'm</span>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" id="proceed-checkout-btn">
+        <span>Buyurtma Berish (Checkout)</span>
+        <i class="ri-arrow-right-line"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== 12. WISHLIST DRAWER ==================== -->
+  <div class="drawer-overlay" id="wishlist-overlay"></div>
+  <aside class="cart-drawer" id="wishlist-drawer" aria-label="Sevimlilar">
+    <div class="drawer-header">
+      <h3><i class="ri-heart-3-fill"></i> Sevimli Mahsulotlar</h3>
+      <button class="close-drawer-btn" id="close-wishlist-btn" aria-label="Yopish"><i class="ri-close-line"></i></button>
+    </div>
+    <div class="drawer-body" id="wishlist-items-container"></div>
+  </aside>
+
+  <!-- ==================== 13. PRODUCT DETAILS MODAL ==================== -->
+  <div class="modal-backdrop" id="product-modal">
+    <div class="modal-card product-detail-modal glass-card">
+      <button class="modal-close-btn" data-close-modal="product-modal"><i class="ri-close-line"></i></button>
+      <div id="product-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 14. CHECKOUT / BUY NOW MODAL ==================== -->
+  <div class="modal-backdrop" id="checkout-modal">
+    <div class="modal-card checkout-modal-card glass-card">
+      <button class="modal-close-btn" data-close-modal="checkout-modal"><i class="ri-close-line"></i></button>
+      
+      <div id="checkout-form-view">
+        <div class="modal-header-block">
+          <span class="demo-badge">DEMO CHECKOUT</span>
+          <h3>Buyurtmani Rasmiylashtirish</h3>
+          <p>Ushbu oyna demonstratsiya rejimida ishlaydi. Haqiqiy bank to'lovi amalga oshirilmaydi.</p>
+        </div>
+
+        <form id="checkout-form" class="styled-form">
+          <div class="form-group">
+            <label for="checkout-name">Ism va Familiya *</label>
+            <input type="text" id="checkout-name" required placeholder="Masalan: Azizbek Karimov" />
+          </div>
+          <div class="form-group">
+            <label for="checkout-phone">Telefon Raqami *</label>
+            <input type="tel" id="checkout-phone" required placeholder="+998 90 123 45 67" />
+          </div>
+          <div class="form-group">
+            <label for="checkout-address">Yetkazib Berish Manzili *</label>
+            <textarea id="checkout-address" rows="2" required placeholder="Tuman, ko'cha, uy va xonadon raqami..."></textarea>
+          </div>
+
+          <div class="checkout-order-summary">
+            <h4>Buyurtma Tarkibi:</h4>
+            <ul id="checkout-items-list"></ul>
+            <div class="checkout-total-line">
+              <span>Umumiy To'lov:</span>
+              <strong id="checkout-final-total">0 so'm</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="ri-check-double-line"></i> Buyurtmani Tasdiqlash
+          </button>
+        </form>
+      </div>
+
+      <!-- Buyurtma Tasdiqlangandagi Success Animatsiya -->
+      <div id="checkout-success-view" class="checkout-success hidden">
+        <div class="success-checkmark">
+          <i class="ri-check-line"></i>
+        </div>
+        <h3>Buyurtmangiz Qabul Qilindi!</h3>
+        <p>Rahmat! Baristalarimiz hoziroq yangi qahvangizni tayyorlashni boshlashdi. Buyurtmangiz 30 daqiqa ichida yetkaziladi.</p>
+        <div class="order-id-box">Buyurtma raqami: <strong id="confirmed-order-id">#CS-1024</strong></div>
+        <button class="btn btn-primary" data-close-modal="checkout-modal">Bosh Sahifaga Qaytish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 15. USER PROFILE & DEMO AUTH MODAL ==================== -->
+  <div class="modal-backdrop" id="profile-modal">
+    <div class="modal-card profile-modal-card glass-card">
+      <button class="modal-close-btn" data-close-modal="profile-modal"><i class="ri-close-line"></i></button>
+
+      <!-- Kirish / Ro'yxatdan o'tish (Tizimga kirmagan holat) -->
+      <div id="auth-view">
+        <div class="modal-header-block">
+          <span class="demo-badge">DEMO AUTENTIFIKATSIYA (LocalStorage)</span>
+          <div class="auth-tabs">
+            <button class="auth-tab active" data-auth-tab="login">Tizimga Kirish</button>
+            <button class="auth-tab" data-auth-tab="register">Ro'yxatdan O'tish</button>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="styled-form">
+          <div class="form-group">
+            <label for="login-email">Email manzil</label>
+            <input type="email" id="login-email" required placeholder="user@coffeeshop.uz" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Parol</label>
+            <input type="password" id="login-password" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="styled-form hidden">
+          <div class="form-group">
+            <label for="reg-name">To'liq Ismingiz</label>
+            <input type="text" id="reg-name" required placeholder="Ism Familiya" />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email manzil</label>
+            <input type="email" id="reg-email" required placeholder="email@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="reg-phone">Telefon raqami</label>
+            <input type="tel" id="reg-phone" required placeholder="+998 90 123 45 67" />
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Parol yarating</label>
+            <input type="password" id="reg-password" required placeholder="Kamida 4 ta belgi" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Ro'yxatdan O'tish</button>
+        </form>
+      </div>
+
+      <!-- Foydalanuvchi Kabineti (Tizimga kirilgan holat) -->
+      <div id="user-dashboard-view" class="hidden">
+        <div class="profile-header">
+          <img id="profile-avatar-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" alt="Avatar" class="profile-avatar" />
+          <div>
+            <h3 id="profile-display-name">Foydalanuvchi</h3>
+            <p id="profile-display-email">email@example.com</p>
+            <span class="profile-phone-badge" id="profile-display-phone">+998 90 000 00 00</span>
+          </div>
+        </div>
+
+        <div class="profile-tabs">
+          <button class="p-tab active" data-ptab="edit">Profilni Tahrirlash</button>
+          <button class="p-tab" data-ptab="orders">Buyurtmalarim (<span id="orders-count">0</span>)</button>
+          <button class="p-tab" data-ptab="favorites">Sevimlilar (<span id="prof-fav-count">0</span>)</button>
+        </div>
+
+        <!-- Tab 1: Edit Profile -->
+        <div class="p-tab-content" id="ptab-edit">
+          <form id="edit-profile-form" class="styled-form">
+            <div class="form-group">
+              <label for="edit-name">Ism</label>
+              <input type="text" id="edit-name" required />
+            </div>
+            <div class="form-group">
+              <label for="edit-email">Email</label>
+              <input type="email" id="edit-email" required />
+            </div>
+            <div class="form-group">
+              <label for="edit-phone">Telefon raqami</label>
+              <input type="tel" id="edit-phone" required />
+            </div>
+            <button type="submit" class="btn btn-primary">O'zgarishlarni Saqlash</button>
+          </form>
+        </div>
+
+        <!-- Tab 2: My Orders -->
+        <div class="p-tab-content hidden" id="ptab-orders">
+          <div id="profile-orders-list" class="profile-list-box"></div>
+        </div>
+
+        <!-- Tab 3: Favorite Products -->
+        <div class="p-tab-content hidden" id="ptab-favorites">
+          <div id="profile-favorites-list" class="profile-list-box"></div>
+        </div>
+
+        <div class="profile-footer">
+          <button class="btn btn-danger" id="logout-btn"><i class="ri-logout-box-r-line"></i> Tizimdan Chiqish (Logout)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 16. TOAST NOTIFICATIONS & SCROLL TO TOP ==================== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <button class="scroll-top-btn" id="scroll-top-btn" title="Yuqoriga qaytish" aria-label="Yuqoriga">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <script src="./app.js"></script>
+</body>
+</html>

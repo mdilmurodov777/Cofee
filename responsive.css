@@ -1,0 +1,189 @@
+/* ==================== LAPTOP & LARGE TABLET (<= 1140px) ==================== */
+@media (max-width: 1140px) {
+  .categories-grid,
+  .products-grid,
+  .recent-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero-grid {
+    gap: 32px;
+  }
+
+  .hero-main-img {
+    height: 400px;
+  }
+
+  .offers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== TABLET & MOBILE NAV (<= 920px) ==================== */
+@media (max-width: 920px) {
+  .hamburger-btn {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 78px;
+    left: 0;
+    width: 100%;
+    background: var(--bg-secondary);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 24px;
+    max-height: 0;
+    overflow: hidden;
+    border-bottom: 1px solid transparent;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+
+  .nav-links.mobile-open {
+    max-height: 360px;
+    padding: 20px 24px;
+    border-bottom-color: var(--glass-border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-link {
+    width: 100%;
+    padding: 10px 0;
+    font-size: 1.05rem;
+  }
+
+  .hero-grid,
+  .about-grid,
+  .carousel-slide {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-section {
+    padding: 40px 0 60px;
+  }
+
+  .badge-top {
+    left: 12px;
+    top: 16px;
+  }
+
+  .badge-bottom {
+    right: 12px;
+    bottom: 16px;
+  }
+
+  .carousel-slide {
+    padding: 32px 44px;
+    text-align: center;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+/* ==================== SMALL TABLET & LARGE PHONE (<= 680px) ==================== */
+@media (max-width: 680px) {
+  .categories-grid,
+  .products-grid,
+  .recent-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .deal-of-day,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-user-name {
+    display: none;
+  }
+
+  .profile-trigger {
+    width: 42px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .hero-stats {
+    gap: 16px;
+  }
+
+  .stat-item h3 {
+    font-size: 1.35rem;
+  }
+
+  .about-img-main {
+    height: 340px;
+  }
+
+  .about-experience-card {
+    position: static;
+    margin-top: 16px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== SMARTPHONE (<= 460px) ==================== */
+@media (max-width: 460px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section-padding {
+    padding: 60px 0;
+  }
+
+  .brand-logo {
+    font-size: 1.2rem;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
+  }
+
+  .categories-grid,
+  .products-grid,
+  .recent-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-main-img {
+    height: 310px;
+  }
+
+  .carousel-slide {
+    padding: 24px 20px;
+  }
+
+  .carousel-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .modal-card {
+    padding: 22px 18px;
+  }
+
+  .cart-drawer {
+    max-width: 100%;
+  }
+
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+}
